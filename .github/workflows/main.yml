@@ -1,0 +1,16 @@
+name: Telegram Notification
+on: [push, issues, pull_request]
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Telegram Message
+        uses: appleboy/telegram-action@master
+        with:
+          to: ${{ secrets.TELEGRAM_CHAT_ID }}
+          token: ${{ secrets.TELEGRAM_TOKEN }}
+          message: |
+            🔔 GitHub Update in ${{ github.repository }}
+            Event: ${{ github.event_name }}
+            By: ${{ github.actor }}
+            Link: ${{ github.event.
